@@ -1,0 +1,27 @@
+# Store text files with LF line endings and check them out with LF.
+* text=auto eol=lf
+
+# Use the C# diff driver for hunk headers.
+*.cs diff=csharp
+
+# Binary files.
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+
+# Compiled binaries.
+*.dll binary
+*.exe binary
+*.pdb binary
+
+# Archives.
+*.zip binary
+*.7z binary
+*.tar binary
+*.gz binary
+
+# Media.
+*.mp4 binary

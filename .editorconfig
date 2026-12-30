@@ -1,0 +1,536 @@
+# Do not inherit EditorConfig settings from parent directories.
+root = true
+
+# All files.
+[*]
+
+
+#### Core EditorConfig Options ####
+
+# Text encoding and whitespace.
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+end_of_line = lf
+
+# Use spaces for indentation. Tabs are not used for indentation.
+indent_style = space
+indent_size = 2
+
+
+# C# source files.
+[*.cs]
+
+
+#### Core EditorConfig Options ####
+
+# Use four spaces for indentation in C# files.
+indent_size = 4
+tab_width = 4
+
+
+#### .NET Code Actions ####
+
+# Member generation and insertion behavior.
+dotnet_hide_advanced_members = false
+dotnet_member_insertion_location = with_other_members_of_the_same_kind
+dotnet_property_generation_behavior = prefer_throwing_properties
+
+# Include reference assemblies when searching for symbols.
+dotnet_search_reference_assemblies = true
+
+
+#### C# Code Style ####
+
+### Qualification and Type Preferences ###
+
+# Do not qualify instance members with 'this.' unless required.
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_qualification_for_event = false:suggestion
+
+# Prefer C# predefined type keywords such as 'int' and 'string'
+# over framework type names such as 'Int32' and 'String'.
+dotnet_style_predefined_type_for_locals_parameters_members = true:suggestion
+dotnet_style_predefined_type_for_member_access = true:suggestion
+
+
+### 'var' Preferences ###
+
+# Keep built-in types explicit, use 'var' when the type is apparent,
+# and otherwise prefer an explicit type.
+csharp_style_var_for_built_in_types = false:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = false:suggestion
+
+
+### Code Block Preferences ###
+
+# Always use braces for control-flow statements.
+csharp_prefer_braces = true:warning
+
+# Prefer file-scoped namespace declarations.
+csharp_style_namespace_declarations = file_scoped:suggestion
+
+# Prefer auto-properties when an explicit backing field adds no behavior.
+dotnet_style_prefer_auto_properties = true:suggestion
+
+# Prefer scoped 'using (...)' statements so resource lifetime remains explicit.
+csharp_prefer_simple_using_statement = false:suggestion
+
+# Prefer System.HashCode for GetHashCode implementations when supported.
+dotnet_prefer_system_hash_code = true:suggestion
+
+# Prefer method groups over lambdas that only forward their arguments.
+csharp_style_prefer_method_group_conversion = true:suggestion
+
+# Keep an explicit Program.Main entry point.
+csharp_style_prefer_top_level_statements = false:suggestion
+
+# Keep traditional constructors instead of converting them to primary constructors.
+csharp_style_prefer_primary_constructors = false:suggestion
+
+# Disabled for compatibility with projects targeting frameworks before .NET 9.
+csharp_prefer_system_threading_lock = false:none
+
+
+### Parentheses Preferences ###
+
+# Add parentheses when they clarify precedence between binary operators.
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity:suggestion
+dotnet_style_parentheses_in_other_binary_operators = always_for_clarity:suggestion
+dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity:suggestion
+
+# Remove parentheses that do not clarify operator grouping.
+dotnet_style_parentheses_in_other_operators = never_if_unnecessary:suggestion
+
+
+### Object and Collection Preferences ###
+
+# Prefer object and collection initializers over separate initialization statements.
+dotnet_style_object_initializer = true:suggestion
+dotnet_style_collection_initializer = true:suggestion
+
+# Prefer C# collection expressions only when the resulting type exactly matches.
+# This avoids conversions that could change the runtime collection type.
+dotnet_style_prefer_collection_expression = when_types_exactly_match:suggestion
+
+# Prefer target-typed object creation when the type is already apparent.
+csharp_style_implicit_object_creation_when_type_is_apparent = true:suggestion
+
+
+### Boolean and Conditional Expression Preferences ###
+
+# Remove redundant comparisons and conditional expressions around Boolean values.
+dotnet_style_prefer_simplified_boolean_expressions = true:suggestion
+
+# Prefer switch expressions when a switch is used to produce a value.
+csharp_style_prefer_switch_expression = true:suggestion
+
+# Prefer conditional expressions for simple alternative assignments or returns.
+dotnet_style_prefer_conditional_expression_over_assignment = true:suggestion
+dotnet_style_prefer_conditional_expression_over_return = true:suggestion
+
+
+### General Expression Preferences ###
+
+# Prefer simplified default expressions when the target type is apparent.
+csharp_prefer_simple_default_expression = true:suggestion
+
+# Prefer compound assignments such as +=, ??=, and |=.
+dotnet_style_prefer_compound_assignment = true:suggestion
+
+# Prefer simplified interpolation when redundant interpolation syntax can be removed.
+dotnet_style_prefer_simplified_interpolation = true:suggestion
+
+# Prefer explicit casts in the foreach source when iterating strongly typed data.
+dotnet_style_prefer_foreach_explicit_cast_in_source = when_strongly_typed:suggestion
+
+# Keep wrapped operators at the beginning of the continuation line.
+dotnet_style_operator_placement_when_wrapping = beginning_of_line
+
+# Do not suggest C# 14 unbound generic types in nameof expressions.
+csharp_style_prefer_unbound_generic_type_in_nameof = false:none
+
+# Do not suggest UTF-8 string literals as a general code-style transformation.
+csharp_style_prefer_utf8_string_literals = false:none
+
+
+### Tuple and Anonymous Type Preferences ###
+
+# Use semantic tuple element names instead of Item1, Item2, and so on.
+dotnet_style_explicit_tuple_names = true:suggestion
+
+# Do not repeat tuple or anonymous member names when they can be inferred.
+dotnet_style_prefer_inferred_tuple_names = true:suggestion
+dotnet_style_prefer_inferred_anonymous_type_member_names = true:suggestion
+
+# Prefer tuple assignment when swapping two values.
+csharp_style_prefer_tuple_swap = true:suggestion
+
+
+### Index and Range Preferences ###
+
+# Prefer modern index-from-end and range syntax where applicable.
+csharp_style_prefer_index_operator = true:suggestion
+csharp_style_prefer_range_operator = true:suggestion
+
+
+### Function and Lambda Preferences ###
+
+# Prefer local functions over anonymous functions when a named local operation
+# better represents the intent.
+csharp_style_prefer_local_over_anonymous_function = true:suggestion
+
+# Prefer implicitly typed lambda parameters when explicit types are unnecessary.
+csharp_style_prefer_implicitly_typed_lambda_expression = true:suggestion
+
+
+### Expression-Bodied Member Preferences ###
+
+# Use expression bodies only when the complete member remains on a single line.
+csharp_style_expression_bodied_methods = when_on_single_line:suggestion
+csharp_style_expression_bodied_operators = when_on_single_line:suggestion
+csharp_style_expression_bodied_properties = when_on_single_line:suggestion
+csharp_style_expression_bodied_indexers = when_on_single_line:suggestion
+csharp_style_expression_bodied_accessors = when_on_single_line:suggestion
+csharp_style_expression_bodied_lambdas = when_on_single_line:suggestion
+csharp_style_expression_bodied_local_functions = when_on_single_line:suggestion
+
+# Keep constructors block-bodied for clarity and easier future extension.
+csharp_style_expression_bodied_constructors = false:suggestion
+
+
+### Unused Value Preferences ###
+
+# Use an explicit discard when a produced value is intentionally ignored.
+csharp_style_unused_value_assignment_preference = discard_variable:warning
+csharp_style_unused_value_expression_statement_preference = discard_variable:suggestion
+
+
+### Pattern Matching Preferences ###
+
+# Prefer modern pattern matching when it removes redundant checks or casts.
+csharp_style_prefer_pattern_matching = true:suggestion
+csharp_style_pattern_matching_over_is_with_cast_check = true:suggestion
+csharp_style_pattern_matching_over_as_with_null_check = true:suggestion
+
+# Prefer 'not' patterns over negated pattern expressions.
+csharp_style_prefer_not_pattern = true:suggestion
+
+# Prefer extended property patterns when they make nested property checks simpler.
+csharp_style_prefer_extended_property_pattern = true:suggestion
+
+
+### Variable Declaration Preferences ###
+
+# Declare out variables at the point where they receive their value.
+csharp_style_inlined_variable_declaration = true:suggestion
+
+# Prefer deconstruction when multiple returned components are used independently.
+csharp_style_deconstructed_variable_declaration = true:suggestion
+
+
+### Null Checking Preferences ###
+
+# Prefer concise null-handling expressions when they preserve readability.
+csharp_style_throw_expression = true:suggestion
+csharp_style_conditional_delegate_call = true:suggestion
+dotnet_style_coalesce_expression = true:suggestion
+dotnet_style_null_propagation = true:suggestion
+
+# Prefer pattern-based null checks over reference-equality calls.
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:suggestion
+
+# Do not express a simple null check as a redundant type check.
+csharp_style_prefer_null_check_over_type_check = true:suggestion
+
+
+### Modifier Preferences ###
+
+# Fields that are assigned only during initialization should explicitly
+# preserve that invariant with 'readonly'.
+dotnet_style_readonly_field = true:warning
+
+# Prefer immutable structs and readonly members when the implementation allows it.
+csharp_style_prefer_readonly_struct = true:suggestion
+csharp_style_prefer_readonly_struct_member = true:suggestion
+
+# Prevent accidental closure captures where no surrounding state is required.
+csharp_prefer_static_local_function = true:suggestion
+csharp_prefer_static_anonymous_function = true:suggestion
+
+# Require explicit accessibility for non-interface members.
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:suggestion
+
+# Keep modifiers in a consistent and conventional order.
+csharp_preferred_modifier_order = public,private,protected,internal,file,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,required,volatile,async:suggestion
+
+
+### Parameter Preferences ###
+
+# Report unused parameters only for non-public members, where removing them
+# does not change a public API contract.
+dotnet_code_quality_unused_parameters = non_public:suggestion
+
+
+### Namespace and Using Preferences ###
+
+# Place using directives outside namespace declarations.
+csharp_using_directive_placement = outside_namespace:suggestion
+
+# Keep namespaces aligned with the project folder structure.
+dotnet_style_namespace_match_folder = true:suggestion
+
+# Separate System imports from other imports and place them first.
+dotnet_separate_import_directive_groups = true
+dotnet_sort_system_directives_first = true
+
+# Do not require a file header.
+file_header_template = unset
+
+
+### Suppression Preferences ###
+
+# Do not exclude any diagnostics when detecting unnecessary suppressions.
+dotnet_remove_unnecessary_suppression_exclusions = none
+
+
+### Experimental New-Line Preferences ###
+
+# These rules are experimental. Keep them at suggestion severity so changes
+# in future Roslyn/Visual Studio versions cannot make formatting build-blocking.
+
+# Keep at most one blank line between code sections.
+dotnet_style_allow_multiple_blank_lines_experimental = false:suggestion
+
+# Do not place an unbraced embedded statement on the same line
+# as its control-flow statement.
+csharp_style_allow_embedded_statements_on_same_line_experimental = false:suggestion
+
+# Do not leave blank lines between consecutive closing braces.
+csharp_style_allow_blank_lines_between_consecutive_braces_experimental = false:suggestion
+
+# Separate a completed block from the following statement.
+dotnet_style_allow_statement_immediately_after_block_experimental = false:suggestion
+
+# Keep constructor initializer syntax visually connected.
+csharp_style_allow_blank_line_after_colon_in_constructor_initializer_experimental = false:suggestion
+
+# Keep '?' and ':' connected to their conditional expression operands.
+csharp_style_allow_blank_line_after_token_in_conditional_expression_experimental = false:suggestion
+
+# Keep '=>' connected to its expression body.
+csharp_style_allow_blank_line_after_token_in_arrow_expression_clause_experimental = false:suggestion
+
+
+#### C# Formatting Rules ####
+
+### New-Line Formatting ###
+
+# Use Allman-style braces and put related control-flow clauses on new lines.
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# Put members of multiline object and anonymous initializers on separate lines.
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_before_members_in_object_initializers = true
+
+# Put LINQ query clauses on separate lines.
+csharp_new_line_between_query_expression_clauses = true
+
+
+### Indentation Formatting ###
+
+# Indent block contents but keep braces aligned with their owning declaration.
+csharp_indent_block_contents = true
+csharp_indent_braces = false
+
+# Indent switch labels and their contents consistently.
+csharp_indent_switch_labels = true
+csharp_indent_case_contents = true
+csharp_indent_case_contents_when_block = true
+
+# Place labels one indentation level less than the surrounding code.
+csharp_indent_labels = one_less_than_current
+
+
+### Spacing Formatting ###
+
+# Casts.
+csharp_space_after_cast = false
+
+# Inheritance clauses.
+csharp_space_before_colon_in_inheritance_clause = true
+csharp_space_after_colon_in_inheritance_clause = true
+
+# Commas and member access.
+csharp_space_before_comma = false
+csharp_space_after_comma = true
+csharp_space_before_dot = false
+csharp_space_after_dot = false
+
+# Control-flow statements.
+csharp_space_after_keywords_in_control_flow_statements = true
+
+# Binary operators.
+csharp_space_around_binary_operators = before_and_after
+
+# Declaration statements.
+csharp_space_around_declaration_statements = false
+
+# for statement separators.
+csharp_space_before_semicolon_in_for_statement = false
+csharp_space_after_semicolon_in_for_statement = true
+
+# Square brackets.
+csharp_space_before_open_square_brackets = false
+csharp_space_between_empty_square_brackets = false
+csharp_space_between_square_brackets = false
+
+# Method calls.
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_call_empty_parameter_list_parentheses = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+
+# Method declarations.
+csharp_space_between_method_declaration_name_and_open_parenthesis = false
+csharp_space_between_method_declaration_empty_parameter_list_parentheses = false
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+
+# Parenthesized expressions.
+csharp_space_between_parentheses = false
+
+
+### Wrapping Formatting ###
+
+# Preserve compact single-line blocks such as auto-properties where appropriate.
+csharp_preserve_single_line_blocks = true
+
+# Do not preserve multiple statements placed on the same physical line.
+csharp_preserve_single_line_statements = false
+
+
+#### Naming Conventions ####
+
+### Naming Rules ###
+
+# Interfaces use an 'I' prefix followed by PascalCase.
+dotnet_naming_rule.interfaces_should_begin_with_i.severity = suggestion
+dotnet_naming_rule.interfaces_should_begin_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_should_begin_with_i.style = begins_with_i
+
+# Types use PascalCase.
+dotnet_naming_rule.types_should_be_pascal_case.severity = suggestion
+dotnet_naming_rule.types_should_be_pascal_case.symbols = types
+dotnet_naming_rule.types_should_be_pascal_case.style = pascal_case
+
+# Properties, events, methods, and local functions use PascalCase.
+dotnet_naming_rule.non_field_members_should_be_pascal_case.severity = suggestion
+dotnet_naming_rule.non_field_members_should_be_pascal_case.symbols = non_field_members
+dotnet_naming_rule.non_field_members_should_be_pascal_case.style = pascal_case
+
+# Non-public fields use _camelCase.
+dotnet_naming_rule.non_public_fields_should_be_camel_case_with_underscore.severity = suggestion
+dotnet_naming_rule.non_public_fields_should_be_camel_case_with_underscore.symbols = non_public_fields
+dotnet_naming_rule.non_public_fields_should_be_camel_case_with_underscore.style = camel_case_with_underscore
+
+# Parameters use camelCase.
+dotnet_naming_rule.parameters_should_be_camel_case.severity = suggestion
+dotnet_naming_rule.parameters_should_be_camel_case.symbols = parameters
+dotnet_naming_rule.parameters_should_be_camel_case.style = camel_case
+
+# Local variables use camelCase.
+dotnet_naming_rule.local_variables_should_be_camel_case.severity = suggestion
+dotnet_naming_rule.local_variables_should_be_camel_case.symbols = local_variables
+dotnet_naming_rule.local_variables_should_be_camel_case.style = camel_case
+
+# Constants use PascalCase.
+dotnet_naming_rule.constants_should_be_pascal_case.severity = suggestion
+dotnet_naming_rule.constants_should_be_pascal_case.symbols = constants
+dotnet_naming_rule.constants_should_be_pascal_case.style = pascal_case
+
+# Generic type parameters use a 'T' prefix followed by PascalCase.
+dotnet_naming_rule.type_parameters_should_begin_with_t.severity = suggestion
+dotnet_naming_rule.type_parameters_should_begin_with_t.symbols = type_parameters
+dotnet_naming_rule.type_parameters_should_begin_with_t.style = type_parameter
+
+
+### Naming Symbol Groups ###
+
+# Interfaces.
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_symbols.interfaces.applicable_accessibilities = *
+dotnet_naming_symbols.interfaces.required_modifiers =
+
+# Classes, structs, enums, and delegates.
+dotnet_naming_symbols.types.applicable_kinds = class, struct, enum, delegate
+dotnet_naming_symbols.types.applicable_accessibilities = *
+dotnet_naming_symbols.types.required_modifiers =
+
+# Non-field members.
+dotnet_naming_symbols.non_field_members.applicable_kinds = property, event, method, local_function
+dotnet_naming_symbols.non_field_members.applicable_accessibilities = *
+dotnet_naming_symbols.non_field_members.required_modifiers =
+
+# Non-public fields.
+dotnet_naming_symbols.non_public_fields.applicable_kinds = field
+dotnet_naming_symbols.non_public_fields.applicable_accessibilities = private, protected, protected_internal, private_protected
+dotnet_naming_symbols.non_public_fields.required_modifiers =
+
+# Parameters.
+dotnet_naming_symbols.parameters.applicable_kinds = parameter
+dotnet_naming_symbols.parameters.applicable_accessibilities = *
+dotnet_naming_symbols.parameters.required_modifiers =
+
+# Local variables.
+dotnet_naming_symbols.local_variables.applicable_kinds = local
+dotnet_naming_symbols.local_variables.applicable_accessibilities = *
+dotnet_naming_symbols.local_variables.required_modifiers =
+
+# Constants. The required 'const' modifier makes this rule more specific
+# than the general non-public-field rule.
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.applicable_accessibilities = *
+dotnet_naming_symbols.constants.required_modifiers = const
+
+# Generic type parameters.
+dotnet_naming_symbols.type_parameters.applicable_kinds = type_parameter
+dotnet_naming_symbols.type_parameters.applicable_accessibilities = *
+dotnet_naming_symbols.type_parameters.required_modifiers =
+
+
+### Naming Styles ###
+
+# PascalCase.
+dotnet_naming_style.pascal_case.required_prefix =
+dotnet_naming_style.pascal_case.required_suffix =
+dotnet_naming_style.pascal_case.word_separator =
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+# camelCase.
+dotnet_naming_style.camel_case.required_prefix =
+dotnet_naming_style.camel_case.required_suffix =
+dotnet_naming_style.camel_case.word_separator =
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+# _camelCase for non-public fields.
+dotnet_naming_style.camel_case_with_underscore.required_prefix = _
+dotnet_naming_style.camel_case_with_underscore.required_suffix =
+dotnet_naming_style.camel_case_with_underscore.word_separator =
+dotnet_naming_style.camel_case_with_underscore.capitalization = camel_case
+
+# IPascalCase for interfaces.
+dotnet_naming_style.begins_with_i.required_prefix = I
+dotnet_naming_style.begins_with_i.required_suffix =
+dotnet_naming_style.begins_with_i.word_separator =
+dotnet_naming_style.begins_with_i.capitalization = pascal_case
+
+# TPascalCase for generic type parameters.
+dotnet_naming_style.type_parameter.required_prefix = T
+dotnet_naming_style.type_parameter.required_suffix =
+dotnet_naming_style.type_parameter.word_separator =
+dotnet_naming_style.type_parameter.capitalization = pascal_case

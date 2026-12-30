@@ -1,0 +1,46 @@
+name: Bug
+description: "A defect in existing behavior: an error, a wrong result or an unexpected response."
+type: Bug
+body:
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happens.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How to trigger this bug.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Commit hash or release version, how the service is run (Docker or local), and the OS.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant log output or stack trace.
+      render: text
+  - type: upload
+    id: attachments
+    attributes:
+      label: Screenshots or files
+      description: Screenshots, log files or sample responses.
+    validations:
+      accept: .png,.jpg,.jpeg,.gif,.webp,.log,.txt,.json
